@@ -1,0 +1,31 @@
+import pandas as pd
+import seaborn as sns
+from sklearn.datasets import load_iris
+import matplotlib.pyplot as plt
+
+data = load_iris()
+da = pd.DataFrame(data.data, columns = data.feature_names)
+
+# this is for Pearson's Correlation
+
+pear = da.corr(method="pearson")
+print("Pearson's Correlation : ", pear)
+
+sns.heatmap(pear, annot=True, cmap='RdPu')
+plt.title("Pearson's Correlation Heatmap : ")
+plt.show()
+
+# this is for Spearman's Correlation
+
+spearman = da.corr(method="spearman")
+print(spearman)
+sns.heatmap(spearman, annot=True, cmap="RdPu")
+plt.title("Spearman's Correlation")
+plt.show()
+
+# this is for Kendall's Correlation
+kendall = da.corr(method="kendall")
+print(kendall)
+sns.heatmap(kendall, annot=True, cmap="RdPu")
+plt.title("Kendall's Correlation")
+plt.show()
