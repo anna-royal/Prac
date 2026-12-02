@@ -26,8 +26,8 @@ for c in spearman:
         if spearman.loc[c,f] > 0.9:
             status = False
             break
-        if status:
-            sel_feat.append(c)
+    if status:
+        sel_feat.append(c)
 print(sel_feat)
 n_data = da[sel_feat]
 print(n_data)
@@ -46,8 +46,8 @@ for c in kendall:
         if kendall.loc[c,f] > 0.9:
             status = False
             break
-        if status:
-            sel_ken.append(c)
+    if status:
+        sel_ken.append(c)
 print(sel_ken)
 k_data = da[sel_ken]
 print(k_data)
